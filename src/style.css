@@ -78,10 +78,18 @@
       minmax(0, 1fr)
       env(safe-area-inset-bottom, 0px);
     width: 100%;
-    max-width: 28rem;
-    margin-inline: auto;
-    border-inline: 1px solid #e4e4e7;
+    max-width: none;
+    margin-inline: 0;
+    border-inline: none;
     background-color: var(--color-timer-bg);
+  }
+
+  @media (min-width: 448px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
+    .app-shell {
+      max-width: 28rem;
+      margin-inline: auto;
+      border-inline: 1px solid #e4e4e7;
+    }
   }
 
   .app-shell__safe-top {
@@ -97,7 +105,334 @@
   }
 
   .app-shell__timer {
-    @apply flex min-h-0 flex-col items-center justify-center bg-[var(--color-timer-bg)] px-6;
+    @apply flex min-h-0 flex-col items-center justify-start bg-[var(--color-timer-bg)] px-0;
+  }
+
+  .mode-tabs-float {
+    position: fixed;
+    z-index: 60;
+    top: calc(env(safe-area-inset-top, 0px) + 0.65rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 1.5rem);
+  }
+
+  .mode-tabs {
+    display: flex;
+    gap: 0.35rem;
+    border-radius: 0.875rem;
+    padding: 0.45rem;
+  }
+
+  .mode-tabs--light {
+    border: none;
+    background: rgb(228 228 231 / 0.55);
+    box-shadow: 0 4px 18px rgb(0 0 0 / 0.04);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .mode-tabs--overlay {
+    border: none;
+    background: rgb(255 255 255 / 0.16);
+    box-shadow: 0 8px 22px rgb(0 0 0 / 0.18);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+  }
+
+  .mode-tabs__item {
+    border-radius: 0.625rem;
+    padding: 0.55rem 1.15rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  .mode-tabs--light .mode-tabs__item {
+    color: #71717a;
+    background: transparent;
+  }
+
+  .mode-tabs--light .mode-tabs__item--active {
+    background: rgb(255 255 255 / 0.95);
+    color: #18181b;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.06);
+  }
+
+  .mode-tabs--overlay .mode-tabs__item {
+    color: rgb(255 255 255 / 0.88);
+    background: transparent;
+  }
+
+  .mode-tabs--overlay .mode-tabs__item--active {
+    background: rgb(255 255 255 / 0.92);
+    color: #18181b;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.12);
+  }
+
+  .app-shell__timer--with-tabs {
+    padding-top: 3.5rem;
+  }
+
+  .camera-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #000;
+  }
+
+  .camera-screen__feed {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .camera-screen__feed--hidden {
+    visibility: hidden;
+  }
+
+  .camera-screen__denied {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: #18181b;
+  }
+
+  .camera-screen__denied-icon {
+    width: 3rem;
+    height: 3rem;
+    color: #facc15;
+  }
+
+  .camera-screen__denied-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #fafafa;
+  }
+
+  .camera-screen__denied-text {
+    margin: 0;
+    max-width: 18rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: #a1a1aa;
+  }
+
+  .camera-screen__denied-retry {
+    margin-top: 0.5rem;
+    border-radius: 0.625rem;
+    background: #fafafa;
+    padding: 0.55rem 1.15rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #18181b;
+  }
+
+  .camera-permission-modal {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+  }
+
+  .camera-permission-modal__backdrop {
+    position: absolute;
+    inset: 0;
+    border: none;
+    background: rgb(0 0 0 / 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  .camera-permission-modal__card {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 20rem);
+    border-radius: 1rem;
+    background: #fafafa;
+    padding: 1.25rem 1.25rem 1rem;
+    box-shadow: 0 16px 48px rgb(0 0 0 / 0.35);
+  }
+
+  .camera-permission-modal__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: #18181b;
+  }
+
+  .camera-permission-modal__text {
+    margin: 0 0 1.25rem;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: #52525b;
+  }
+
+  .camera-permission-modal__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .camera-permission-modal__allow {
+    border-radius: 0.625rem;
+    background: #18181b;
+    padding: 0.65rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #fafafa;
+  }
+
+  .camera-permission-modal__decline {
+    border-radius: 0.625rem;
+    padding: 0.55rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #71717a;
+  }
+
+  .camera-screen__line {
+    pointer-events: none;
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    z-index: 10;
+    height: 3px;
+    transform: translateY(-50%);
+    border-block: 1px solid rgb(255 255 255 / 0.7);
+    background: rgb(255 255 255 / 0.1);
+  }
+
+  .camera-screen__line--flash {
+    background: rgb(255 255 255 / 0.35);
+  }
+
+  .camera-screen__beta {
+    position: absolute;
+    z-index: 20;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: calc(100% - 1.5rem);
+    border-radius: 9999px;
+    background: #ffea00;
+    padding: 0.3rem 0.75rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #422006;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+  }
+
+  .camera-screen__timer {
+    position: absolute;
+    z-index: 20;
+    top: 50%;
+    left: 50%;
+    min-width: min(88vw, 18rem);
+    transform: translate(-50%, -50%);
+    border-radius: 1.5rem;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: rgb(0 0 0 / 0.38);
+    padding: 1.25rem 1.75rem;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 8px 32px rgb(0 0 0 / 0.25);
+    transition:
+      border-color 0.2s,
+      background-color 0.2s;
+  }
+
+  .camera-screen__timer--running {
+    border-color: rgb(248 113 113 / 0.55);
+    background: rgb(0 0 0 / 0.45);
+  }
+
+  .camera-screen__actions {
+    position: absolute;
+    z-index: 20;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 2.75rem);
+    left: 50%;
+    display: flex;
+    transform: translateX(-50%);
+    gap: 0.5rem;
+  }
+
+  .camera-screen__pill {
+    border-radius: 9999px;
+    border: 1px solid rgb(255 255 255 / 0.25);
+    background: rgb(0 0 0 / 0.4);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #fff;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .camera-screen__pill--reset {
+    color: #ff9a9a;
+  }
+
+  .camera-screen__pill:disabled {
+    opacity: 0.4;
+  }
+
+  .camera-screen__laps {
+    position: absolute;
+    z-index: 20;
+    right: 0.75rem;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 5.5rem);
+    left: 0.75rem;
+    max-height: 5.5rem;
+    overflow-y: auto;
+    border-radius: 1rem;
+    border: 1px solid rgb(255 255 255 / 0.15);
+    background: rgb(0 0 0 / 0.35);
+    padding: 0.5rem 0.75rem;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+
+  .camera-screen__error {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgb(0 0 0 / 0.85);
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #e4e4e7;
+  }
+
+  @media (min-width: 448px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
+    .app-shell__timer {
+      @apply px-6;
+    }
   }
 
   .app-shell__control {
