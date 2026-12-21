@@ -36,6 +36,16 @@ npm run preview
 
 Deploy the `dist/` folder over **HTTPS** so install prompts and the service worker work on real devices.
 
+Set your public URL so link previews resolve images and canonical URLs correctly:
+
+```bash
+cp .env.example .env
+# VITE_SITE_URL=https://your-domain.com
+npm run build
+```
+
+Share metadata (Open Graph, Twitter Card, JSON-LD) is defined in `seo.config.js` and injected at build time.
+
 ## Install as an app
 
 | Platform | How |
