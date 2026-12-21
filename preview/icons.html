@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stopwatch — icon preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: #e4e4e7;
+        color: #18181b;
+        padding: 2rem 1.25rem 3rem;
+      }
+      h1 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin: 0 0 0.35rem;
+      }
+      p {
+        margin: 0 0 2rem;
+        font-size: 0.9rem;
+        color: #52525b;
+        max-width: 36rem;
+        line-height: 1.5;
+      }
+      .grid {
+        display: grid;
+        gap: 1.25rem;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        max-width: 56rem;
+      }
+      .card {
+        background: #fafafa;
+        border: 1px solid #d4d4d8;
+        border-radius: 12px;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .card h2 {
+        font-size: 0.8rem;
+        font-weight: 500;
+        margin: 0;
+        color: #3f3f46;
+        text-align: center;
+      }
+      .checker {
+        background-image:
+          linear-gradient(45deg, #d4d4d8 25%, transparent 25%),
+          linear-gradient(-45deg, #d4d4d8 25%, transparent 25%),
+          linear-gradient(45deg, transparent 75%, #d4d4d8 75%),
+          linear-gradient(-45deg, transparent 75%, #d4d4d8 75%);
+        background-size: 12px 12px;
+        background-position:
+          0 0,
+          0 6px,
+          6px -6px,
+          -6px 0;
+        padding: 8px;
+        border-radius: 8px;
+      }
+      .tab-mock {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #fff;
+        border: 1px solid #d4d4d8;
+        border-radius: 8px 8px 0 0;
+        padding: 8px 14px;
+        font-size: 13px;
+        color: #52525b;
+        width: fit-content;
+        margin: 0 auto 1.5rem;
+        box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+      }
+      .tab-mock img {
+        width: 16px;
+        height: 16px;
+      }
+      .home-mock {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        max-width: 280px;
+        padding: 16px;
+        background: linear-gradient(160deg, #1c1917, #292524);
+        border-radius: 20px;
+        margin: 0 auto 2rem;
+      }
+      .home-mock .slot {
+        aspect-ratio: 1;
+        border-radius: 14px;
+        background: rgb(255 255 255 / 8%);
+      }
+      .home-mock .app {
+        aspect-ratio: 1;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 35%);
+      }
+      .home-mock .app img {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .home-mock .label {
+        grid-column: span 4;
+        text-align: center;
+        font-size: 11px;
+        color: rgb(255 255 255 / 55%);
+        margin-top: -4px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Icon preview</h1>
+    <p>
+      Minimal analog clock: light face, dark ring, emerald minute hand, red second hand (same
+      palette as start/stop). Favicon is a simplified clock for 16px tabs.
+    </p>
+
+    <div class="tab-mock">
+      <img src="favicon.svg" alt="" width="16" height="16" />
+      Stopwatch
+    </div>
+
+    <div class="home-mock" aria-label="Home screen mock">
+      <div class="slot"></div>
+      <div class="slot"></div>
+      <div class="app">
+        <img src="icon-master.svg" alt="Stopwatch on home screen" />
+      </div>
+      <div class="slot"></div>
+      <span class="label">Stopwatch</span>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <h2>Tab — favicon.svg (32)</h2>
+        <div class="checker">
+          <img src="favicon.svg" width="32" height="32" alt="" />
+        </div>
+        <img src="favicon.svg" width="16" height="16" alt="16px" />
+      </article>
+      <article class="card">
+        <h2>Apple touch — 180×180</h2>
+        <div class="checker">
+          <img src="generated/apple-touch-icon.png" width="90" height="90" alt="" />
+        </div>
+      </article>
+      <article class="card">
+        <h2>PWA — 192×192</h2>
+        <div class="checker">
+          <img src="generated/pwa-192x192.png" width="96" height="96" alt="" />
+        </div>
+      </article>
+      <article class="card">
+        <h2>PWA — 512×512</h2>
+        <div class="checker">
+          <img src="generated/pwa-512x512.png" width="128" height="128" alt="" />
+        </div>
+      </article>
+      <article class="card">
+        <h2>Maskable — 512 (safe zone)</h2>
+        <div class="checker">
+          <img src="icon-maskable.svg" width="128" height="128" alt="" />
+        </div>
+      </article>
+      <article class="card">
+        <h2>Master SVG</h2>
+        <div class="checker">
+          <img src="icon-master.svg" width="128" height="128" alt="" />
+        </div>
+      </article>
+    </div>
+  </body>
+</html>

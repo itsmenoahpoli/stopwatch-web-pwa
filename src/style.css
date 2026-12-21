@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-surface: #0a0a0b;
+  --color-surface-raised: #141416;
+  --color-ink: #fafafa;
+  --color-ink-muted: #71717a;
+  --animate-tick: tick 0.35s ease-out;
+
+  @keyframes tick {
+    0% {
+      transform: scale(1);
+    }
+    40% {
+      transform: scale(1.012);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply m-0 min-h-dvh bg-zinc-200 font-sans text-zinc-900 antialiased;
+    overscroll-behavior: none;
+  }
+
+  #app {
+    @apply min-h-dvh;
+  }
+
+  button {
+    @apply cursor-pointer border-0 bg-transparent font-sans;
+    touch-action: manipulation;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed opacity-40;
+  }
+
+  @media (display-mode: standalone), (display-mode: fullscreen) {
+    body {
+      @apply bg-zinc-50;
+    }
+
+    .app-shell {
+      @apply max-w-none border-x-0;
+    }
+  }
+}
