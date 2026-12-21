@@ -3,10 +3,11 @@
 @theme {
   --font-sans: 'Outfit', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-  --color-surface: #0a0a0b;
-  --color-surface-raised: #141416;
-  --color-ink: #fafafa;
-  --color-ink-muted: #71717a;
+  --color-timer-bg: #fafafa;
+  --color-start: #059669;
+  --color-start-active: #047857;
+  --color-stop: #dc2626;
+  --color-stop-active: #b91c1c;
   --animate-tick: tick 0.35s ease-out;
 
   @keyframes tick {
@@ -25,11 +26,15 @@
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
+    background-color: var(--color-timer-bg);
   }
 
   body {
-    @apply m-0 min-h-dvh bg-zinc-200 font-sans text-zinc-900 antialiased;
+    @apply m-0 font-sans text-zinc-900 antialiased;
+    min-height: 100dvh;
+    min-height: 100vh;
     overscroll-behavior: none;
+    background-color: var(--color-timer-bg);
   }
 
   #app {
@@ -45,13 +50,73 @@
     @apply cursor-not-allowed opacity-40;
   }
 
+  @media (min-width: 448px) and (not (display-mode: standalone)) and (not (display-mode: fullscreen)) {
+    body {
+      @apply bg-zinc-200;
+    }
+  }
+
   @media (display-mode: standalone), (display-mode: fullscreen) {
     body {
-      @apply bg-zinc-50;
+      background-color: var(--color-timer-bg);
     }
 
     .app-shell {
       @apply max-w-none border-x-0;
     }
+  }
+}
+
+@layer components {
+  .app-shell {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-rows:
+      env(safe-area-inset-top, 0px)
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      env(safe-area-inset-bottom, 0px);
+    width: 100%;
+    max-width: 28rem;
+    margin-inline: auto;
+    border-inline: 1px solid #e4e4e7;
+    background-color: var(--color-timer-bg);
+  }
+
+  .app-shell__safe-top {
+    background-color: var(--color-timer-bg);
+  }
+
+  .app-shell__safe-bottom--start {
+    background-color: var(--color-start);
+  }
+
+  .app-shell__safe-bottom--stop {
+    background-color: var(--color-stop);
+  }
+
+  .app-shell__timer {
+    @apply flex min-h-0 flex-col items-center justify-center bg-[var(--color-timer-bg)] px-6;
+  }
+
+  .app-shell__control {
+    @apply flex min-h-0 w-full items-center justify-center border-t border-black/10 text-white transition-colors duration-200 select-none active:brightness-95;
+  }
+
+  .app-shell__control--start {
+    background-color: var(--color-start);
+  }
+
+  .app-shell__control--start:active {
+    background-color: var(--color-start-active);
+  }
+
+  .app-shell__control--stop {
+    background-color: var(--color-stop);
+  }
+
+  .app-shell__control--stop:active {
+    background-color: var(--color-stop-active);
   }
 }

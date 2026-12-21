@@ -1,16 +1,28 @@
 <script setup>
+import { usePwaInstall } from './composables/usePwaInstall'
+import { useThemeColor } from './composables/useThemeColor'
 import { useStopwatch } from './composables/useStopwatch'
 
 const { isRunning, display, tickFlash, canReset, toggle, reset } =
   useStopwatch()
+
+const {
+  canPromptAndroid,
+  showIosHint,
+  showInstallUi,
+  install,
+  dismiss,
+} = usePwaInstall()
+
+useThemeColor(isRunning)
 </script>
 
 <template>
-  <div
-    class="app-shell mx-auto grid h-dvh max-w-md grid-rows-2 border-x border-zinc-200 bg-zinc-50"
-  >
+  <div class="app-shell">
+    <div class="app-shell__safe-top" aria-hidden="true" />
+
     <section
-      class="flex min-h-0 flex-col items-center justify-center bg-zinc-50 px-6 pt-[env(safe-area-inset-top)]"
+      class="app-shell__timer"
       v-motion
       :initial="{ opacity: 0 }"
       :enter="{ opacity: 1, transition: { duration: 400, ease: 'easeOut' } }"
@@ -37,15 +49,38 @@ const { isRunning, display, tickFlash, canReset, toggle, reset } =
       >
         Reset
       </button>
+
+      <div v-if="showInstallUi" class="mt-6 flex max-w-xs flex-col items-center gap-2 text-center">
+        <button
+          v-if="canPromptAndroid"
+          type="button"
+          class="text-sm font-medium text-zinc-700 underline decoration-zinc-400 underline-offset-4"
+          @click="install"
+        >
+          Install on this device
+        </button>
+        <p v-else-if="showIosHint" class="text-sm leading-snug text-zinc-500">
+          To install: tap <strong class="font-medium text-zinc-700">Share</strong>, then
+          <strong class="font-medium text-zinc-700">Add to Home Screen</strong>. iOS does not
+          show an automatic install banner.
+        </p>
+        <button
+          type="button"
+          class="text-xs text-zinc-400"
+          @click="dismiss"
+        >
+          Dismiss
+        </button>
+      </div>
     </section>
 
     <button
       type="button"
-      class="flex min-h-0 w-full flex-col items-center justify-center border-t border-black/10 pb-[env(safe-area-inset-bottom)] text-white transition-colors duration-200 select-none"
+      class="app-shell__control"
       :class="
         isRunning
-          ? 'bg-red-600 active:bg-red-700'
-          : 'bg-emerald-600 active:bg-emerald-700'
+          ? 'app-shell__control--stop'
+          : 'app-shell__control--start'
       "
       :aria-label="isRunning ? 'Stop' : 'Start'"
       @click="toggle"
@@ -60,5 +95,11 @@ const { isRunning, display, tickFlash, canReset, toggle, reset } =
         aria-hidden="true"
       />
     </button>
+
+    <div
+      class="app-shell__safe-bottom"
+      :class="isRunning ? 'app-shell__safe-bottom--stop' : 'app-shell__safe-bottom--start'"
+      aria-hidden="true"
+    />
   </div>
 </template>
